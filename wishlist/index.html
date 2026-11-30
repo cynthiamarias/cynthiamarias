@@ -601,9 +601,12 @@ const VERSION = {
   whatsNew: 'Welcome to your wish list!',
 };
 
-const OWNERS = ['cynthiamarias@gmail.com', 'latona@gmail.com'];
+// Gmail ignores dots, but Google sign-in returns the address exactly as it's spelled on the account,
+// so both spellings of Cynthia's address are listed. Keep in sync with firebase/database.rules.json.
+const CYNTHIA = ['cynthiamarias@gmail.com', 'cynthia.marias@gmail.com'];
+const OWNERS = [...CYNTHIA, 'latona@gmail.com'];
 // The list's owner never sees claims, so gifts stay a surprise.
-const SURPRISE_FOR = 'cynthiamarias@gmail.com';
+const SURPRISE_FOR = CYNTHIA[0];
 const OCCASIONS = { christmas: 'Christmas', birthday: 'Birthday' };
 const SECTIONS = { all: 'All', home: 'Home', beauty: 'Beauty', clothes: 'Clothes', giftcards: 'Gift cards', misc: 'Other' };
 const SECTION_LABEL = { home: 'Home', beauty: 'Beauty', clothes: 'Clothes', giftcards: 'Gift cards', misc: 'Other' };
@@ -832,7 +835,7 @@ function applyAuth(user) {
     name: (user.displayName || email).split(' ')[0],
     fullName: user.displayName || email.split('@')[0],
     owner: OWNERS.includes(email),
-    surprise: email === SURPRISE_FOR,
+    surprise: CYNTHIA.includes(email),
   };
   $('whoEmail').textContent = email;
   $('who').hidden = false;
