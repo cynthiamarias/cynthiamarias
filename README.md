@@ -7,7 +7,7 @@ Cynthia's site, hosted on GitHub Pages. Plain HTML, no build step.
 - `firebase/database.rules.json`: the database rules. Paste into Firebase Console → Realtime Database → Rules → Publish whenever they change.
 - `CNAME`: the custom domain.
 
-Owners (can edit the list and who has access): `cynthiamarias@gmail.com` and `latona@gmail.com`. Keep `OWNERS` and `SURPRISE_FOR` in `wishlist/index.html` in sync with the rules file.
+Owners (can edit the list and who has access): `cynthiamarias@gmail.com` (also `cynthia.marias@gmail.com`, the same Gmail with a dot) and `latona@gmail.com`. Keep `OWNERS` and `SURPRISE_FOR` in `wishlist/index.html` in sync with the rules file.
 
 ## Setup checklist
 
